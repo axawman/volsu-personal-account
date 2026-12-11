@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "ВолГУ — учебная неделя и расписание",
+  "version": "1.5.0",
+  "description": "Показывает тип учебной недели и расписание из JSON в кабинете студента.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://lk.volsu.ru/dashboard/student/*"],
+      "js": ["labels.js", "schedule-format.js", "schedule.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["caveat-cyrillic-600.woff2"],
+      "matches": ["https://lk.volsu.ru/*"]
+    }
+  ]
+}
