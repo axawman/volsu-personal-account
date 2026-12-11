@@ -1,0 +1,196 @@
+main div:has(> #news):has(> #notice) {
+  display: none !important;
+}
+
+main .max-w-7xl.py-8:has(> .grid > a > .block-p-6) {
+  padding-block: 12px !important;
+}
+
+main .max-w-7xl.py-8 > .grid:has(> a > .block-p-6) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(124px, 24vw, 212px)), 1fr)) !important;
+  gap: 10px !important;
+  margin-block-end: 0 !important;
+
+  & > a {
+    display: block;
+    min-inline-size: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  & > a > .block-p-6 {
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+    min-block-size: 48px !important;
+    padding: 8px 12px !important;
+    border: 1px solid #d5deea;
+    border-radius: 10px;
+    box-shadow: none !important;
+    text-align: center;
+  }
+
+  & > a:is(:hover, :focus-visible) > .block-p-6 {
+    background-color: #edf4ff;
+    border-color: #7dacec;
+  }
+
+  & > a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  & > a > .block-p-6 > p,
+  & > a > .block-p-6 > .flex-mob > svg {
+    display: none !important;
+  }
+
+  & > a > .block-p-6 > .flex-mob {
+    display: block;
+  }
+
+  & > a > .block-p-6 > .flex-mob > h3 {
+    margin: 0 !important;
+    font-size: 15px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+
+main .max-w-7xl.py-8 > .grid:has(> a > .block-p-6) {
+  & > a[href="/dashboard/lib/"],
+  & > a[href="/dashboard/gradebookpdf/"] h3 {
+    display: none !important;
+  }
+
+  & > a[href="/dashboard/gradebookpdf/"] .flex-mob::before {
+    content: "Зачетная книжка";
+    color: #111827;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+}
+
+body.dark {
+  color-scheme: dark;
+  --volsu-bg: #121212;
+  --volsu-bar: #1c1c1c;
+  --volsu-surface: #202020;
+  --volsu-menu: #252525;
+  --volsu-text: #f2f2f2;
+  --volsu-muted: #bdbdbd;
+  --volsu-line: #41474d;
+  --volsu-accent: #90caf9;
+  --volsu-accent-ink: #0c2840;
+  --volsu-hover: #26333e;
+  --volsu-pressed: #2e4252;
+  --volsu-elevation: 0 4px 14px rgb(0 0 0 / 28%);
+
+  background-color: var(--volsu-bg) !important;
+  color: var(--volsu-text) !important;
+  font-family: Roboto, system-ui, sans-serif;
+
+  & > main > .min-h-screen.bg-gray-50 {
+    background-color: var(--volsu-bg) !important;
+  }
+
+  & > header {
+    background-color: var(--volsu-bar) !important;
+    border-color: #303030 !important;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+    backdrop-filter: none;
+  }
+
+  & > header .header-hidden {
+    color: var(--volsu-text) !important;
+    font-weight: 600;
+  }
+
+  & #week-number {
+    color: var(--volsu-muted) !important;
+  }
+
+  & #headerMenu {
+    padding: 4px 8px;
+    border-radius: 20px;
+  }
+
+  & #headerMenu:is(:hover, :focus-visible) {
+    background-color: var(--volsu-hover) !important;
+  }
+
+  & .max-w-7xl.py-8 > .grid:has(> a > .block-p-6) {
+    & > a > .block-p-6 {
+      background-color: var(--volsu-surface) !important;
+      border-color: var(--volsu-line) !important;
+      color: var(--volsu-accent);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    & > a h3,
+    & > a .flex-mob::before {
+      color: var(--volsu-accent) !important;
+      font-weight: 500;
+    }
+
+    & > a:is(:hover, :focus-visible) > .block-p-6 {
+      background-color: var(--volsu-hover) !important;
+      border-color: var(--volsu-accent) !important;
+    }
+
+    & > a:active > .block-p-6 {
+      background-color: var(--volsu-pressed) !important;
+    }
+
+    & > a:focus-visible {
+      outline-color: var(--volsu-accent);
+    }
+  }
+
+  & :is(#headerMenu + div, footer .help > .relative > .help, #lits .inline-block) {
+    background-color: var(--volsu-menu) !important;
+    border: 1px solid var(--volsu-line) !important;
+    border-radius: 12px;
+    color: var(--volsu-text) !important;
+    box-shadow: var(--volsu-elevation) !important;
+  }
+
+  & :is(#headerMenu + div, footer .help > .relative > .help, #lits .inline-block)
+  :is(.text-gray-900, .text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400) {
+    color: var(--volsu-muted) !important;
+  }
+
+  & :is(#headerMenu + div button, footer .help > .relative > .help a, #lits .lits_links a):is(:hover, :focus-visible) {
+    background-color: var(--volsu-hover) !important;
+    color: var(--volsu-accent) !important;
+  }
+
+  & footer .help > .relative > button:first-child {
+    background-color: var(--volsu-accent) !important;
+    color: var(--volsu-accent-ink) !important;
+    box-shadow: var(--volsu-elevation) !important;
+  }
+
+  & :is(#headerMenu, #headerMenu + div button, footer .help button, footer .help a):focus-visible {
+    outline: 2px solid var(--volsu-accent);
+    outline-offset: 2px;
+  }
+}
+
+main .max-w-7xl.py-8 > .grid:has(> a > .block-p-6) > a[href="/dashboard/profile/"] {
+  display: none !important;
+}
+
+header #mobile-nav {
+  max-inline-size: none;
+  padding-inline: clamp(12px, 2.5vw, 24px) !important;
+}
+
+header #mobile-nav > .justify-content-mob {
+  justify-content: space-between !important;
+}
+
+footer > .help {
+  display: none !important;
+}
